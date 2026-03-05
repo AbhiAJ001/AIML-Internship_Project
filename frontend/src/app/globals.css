@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-dark-bg text-text-primary font-inter;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-primary/40 text-text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-6 py-3 font-poppins font-semibold text-white rounded-lg
+    bg-gradient-to-r from-primary via-primary-light to-secondary-violet
+    hover:from-primary-light hover:via-secondary-violet hover:to-secondary-teal
+    transition-all duration-300 ease-out
+    shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/40
+    hover:-translate-y-0.5 active:translate-y-0
+    focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-dark-bg;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 font-poppins font-medium text-text-primary rounded-lg
+    border border-primary/30 bg-dark-card/50 backdrop-blur-sm
+    hover:bg-primary/10 hover:border-primary/60
+    transition-all duration-300 ease-out
+    focus:outline-none focus:ring-2 focus:ring-primary/50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 font-inter text-text-secondary rounded-lg
+    hover:bg-dark-card hover:text-text-primary
+    transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-dark-card/80 backdrop-blur-sm border border-white/5 rounded-xl p-6
+    shadow-lg shadow-black/20
+    hover:border-primary/20 hover:shadow-xl hover:shadow-primary/5
+    transition-all duration-300;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-dark-bg/80 border border-white/10 rounded-lg
+    text-text-primary placeholder-text-muted font-inter
+    focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20
+    transition-all duration-200;
+  }
+
+  .section-heading {
+    @apply font-poppins text-3xl md:text-4xl font-bold text-text-primary;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-secondary-violet via-primary-light to-secondary-teal bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply bg-dark-card/30 backdrop-blur-xl border border-white/10;
+  }
+}
+
+@layer utilities {
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      #0F172A 0%,
+      #1E1B4B 25%,
+      #5B21B6 50%,
+      #1E1B4B 75%,
+      #0F172A 100%
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  .glow-border {
+    box-shadow: 0 0 15px rgba(91, 33, 182, 0.15),
+                inset 0 0 15px rgba(91, 33, 182, 0.05);
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+  }
+}
